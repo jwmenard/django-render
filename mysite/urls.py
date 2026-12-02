@@ -17,13 +17,15 @@ Including another URLconf
 from django.contrib import admin
 from django.http import HttpResponse
 from django.urls import path
+from . import views
 
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", views.home),
+    path("health/", views.health),
+    path("tg/<str:bot_name>/", views.telegram_webhook),
+]
 
 def home(request):
     return HttpResponse("Django is running!")
 
-
-urlpatterns = [
-    path("admin/", admin.site.urls),
-    path("", home),
-]
