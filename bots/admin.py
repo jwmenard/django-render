@@ -1,8 +1,20 @@
 from django.contrib import admin
-from .models import MessageLog
+from .models import Capture
 
 
-@admin.register(MessageLog)
-class MessageLogAdmin(admin.ModelAdmin):
-    list_display = ("created_at", "username", "chat_id", "text")
-    search_fields = ("username", "text", "chat_id")
+@admin.register(Capture)
+class CaptureAdmin(admin.ModelAdmin):
+    list_display = (
+        "received_at",
+        "owner",
+        "source_channel",
+        "lifecycle_state",
+        "processing_status",
+        "short_text",
+    )
+    list_filter = ("source_channel", "lifecycle_state", "processing_status")
+    search_fields = ("raw_text", "owner__username", "owner__email")
+
+    @admin.display(description="Text")
+    def short_text(self, obj):
+        return obj.raw_text[:60]

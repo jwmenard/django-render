@@ -9,7 +9,7 @@ from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
-from bots.models import MessageLog
+from bots.models import Capture
 
 logger = logging.getLogger(__name__)
 
@@ -55,11 +55,11 @@ def telegram_webhook(request):
 
     # 4. Log to Neon
     sender = message.get("from") or {}
-    MessageLog.objects.create(
-        chat_id=chat_id,
-        username=sender.get("username", ""),
-        text=text,
-    )
+   # MessageLog.objects.create(
+    #    chat_id=chat_id,
+     #   username=sender.get("username", ""),
+      #  text=text,
+   # )
 
     # 5. Echo back
     try:
