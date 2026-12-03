@@ -23,7 +23,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", views.home),
     path("health/", views.health),
-    path("tg/<str:bot_name>/", views.telegram_webhook),
+    path("tg/webhook/", views.telegram_webhook),
 ]
 
 def home(request):
