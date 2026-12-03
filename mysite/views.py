@@ -4,6 +4,8 @@ import logging
 import os
 
 import requests
+from django.db import connection
+from bots.models import MessageLog
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -25,8 +27,10 @@ def home(request):
 
 
 def health(request):
-    return JsonResponse({"status": "ok"})
-
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT 1")
+        row = cursor.fetchone()
+    return JsonResponse({"status": "ok", "db": row[0] == 1})
 
 @csrf_exempt
 @require_POST
@@ -59,6 +63,13 @@ def telegram_webhook(request, bot_name):
 
     # 4. Echo the message back using that specific bot's token
     try:
+        sender = message.get("from") or {}
+        MessageLog.objects.create(
+            bot_name=bot_name,
+            chat_id=chat_id,
+            username=sender.get("username", ""),
+            text=text,
+        )
         resp = requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
             json={"chat_id": chat_id, "text": f"[{bot_name}] {text}"},
