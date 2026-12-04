@@ -161,3 +161,9 @@ LOGGING = {
         },
     },
 }
+
+LOGIN_URL = "/login/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/login/"
+
+INVITE_CODE = os.environ.get("INVITE_CODE", "local-dev-invite")

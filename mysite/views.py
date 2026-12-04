@@ -8,15 +8,33 @@ from django.db import connection
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect, render
 
 from bots.models import Capture
+from bots.forms import InviteSignupForm
 
 logger = logging.getLogger(__name__)
 
 
+@login_required
 def home(request):
-    return HttpResponse("Django is running!")
+    return render(request, "bots/dashboard.html")
 
+
+def signup(request):
+    if request.user.is_authenticated:
+        return redirect("home")
+    if request.method == "POST":
+        form = InviteSignupForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect("home")
+    else:
+        form = InviteSignupForm()
+    return render(request, "bots/signup.html", {"form": form})
 
 def health(request):
     with connection.cursor() as cursor:

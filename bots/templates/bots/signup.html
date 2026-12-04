@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign up — MindBin</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:420px;margin:4rem auto;padding:0 1rem;">
+  <h1>Join MindBin</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create account</button>
+  </form>
+  <p>Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+</body>
+</html>

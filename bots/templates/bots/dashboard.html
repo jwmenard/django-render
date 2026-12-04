@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MindBin</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;">
+  <header style="display:flex;justify-content:space-between;align-items:center;">
+    <strong>MindBin</strong>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <span>{{ request.user.username }}</span>
+      <button type="submit">Sign out</button>
+    </form>
+  </header>
+  <hr>
+  <p>You're signed in. Stream and capture box arrive in Stages 6–8.</p>
+</body>
+</html>
